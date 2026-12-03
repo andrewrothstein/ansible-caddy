@@ -1,10 +1,13 @@
 ---
-- hosts: all
+- name: Testing andrewrothstein.caddy
+  hosts: all
   tasks:
-    - ansible.builtin.include_role:
+    - name: Installing andrewrothstein.caddy
+      ansible.builtin.include_role:
         name: '{{ playbook_dir }}'
     - name: Executing 'caddy version'
       ansible.builtin.command: /usr/local/bin/caddy version
+      changed_when: false
       register: caddy_test_output
     - name: Output from 'caddy version'
       ansible.builtin.debug:
